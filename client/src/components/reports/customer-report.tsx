@@ -61,23 +61,23 @@ export function CustomerReport() {
   const [debtTo, setDebtTo] = useState("");
 
   const { data: orders } = useQuery({
-    queryKey: ["/api/orders"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/orders"],
   });
 
   const { data: products } = useQuery({
-    queryKey: ["/api/products"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/products"],
   });
 
   const { data: categories } = useQuery({
-    queryKey: ["/api/categories"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/categories"],
   });
 
   const { data: customers } = useQuery({
-    queryKey: ["/api/customers"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/customers"],
   });
 
   const { data: customerDebts } = useQuery({
-    queryKey: ["/api/customer-debts"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/customer-debts"],
     enabled: concernType === "debt",
   });
 

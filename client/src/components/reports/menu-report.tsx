@@ -108,10 +108,10 @@ function MenuReport() {
 
   // Query categories
   const { data: categories = [] } = useQuery({
-    queryKey: ["/api/categories"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/categories"],
     queryFn: async () => {
       try {
-        const response = await apiRequest("GET", "/api/categories");
+        const response = await apiRequest("GET", "https://laundry-be-234a.onrender.com/api/categories");
         if (!response.ok) throw new Error("Failed to fetch categories");
         const data = await response.json();
         return Array.isArray(data) ? data : [];
@@ -125,7 +125,7 @@ function MenuReport() {
 
   // Query products - filter by search term
   const { data: products = [] } = useQuery({
-    queryKey: ["/api/products", selectedCategory, productType, productSearch],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/products", selectedCategory, productType, productSearch],
     queryFn: async () => {
       try {
         const searchParam = productSearch
@@ -133,7 +133,7 @@ function MenuReport() {
           : "";
         const response = await apiRequest(
           "GET",
-          `/api/products/${selectedCategory}/${productType}/${searchParam}`,
+          `https://laundry-be-234a.onrender.com/api/products/${selectedCategory}/${productType}/${searchParam}`,
         );
         if (!response.ok) throw new Error("Failed to fetch products");
         const data = await response.json();
@@ -155,7 +155,7 @@ function MenuReport() {
     refetch,
   } = useQuery({
     queryKey: [
-      "/api/menu-analysis",
+      "https://laundry-be-234a.onrender.com/api/menu-analysis",
       startDate,
       endDate,
       selectedCategory,
@@ -173,7 +173,7 @@ function MenuReport() {
 
         const response = await apiRequest(
           "GET",
-          `/api/menu-analysis?${params.toString()}`,
+          `https://laundry-be-234a.onrender.com/api/menu-analysis?${params.toString()}`,
         );
         if (!response.ok) {
           console.error(
@@ -272,9 +272,9 @@ function MenuReport() {
 
   const handleRefresh = () => {
     // Refresh both orders and order items data
-    queryClient.invalidateQueries({ queryKey: ["/api/orders/date-range"] });
+    queryClient.invalidateQueries({ queryKey: ["https://laundry-be-234a.onrender.com/api/orders/date-range"] });
     queryClient.invalidateQueries({
-      queryKey: ["/api/order-items/date-range"],
+      queryKey: ["https://laundry-be-234a.onrender.com/api/order-items/date-range"],
     });
   };
 

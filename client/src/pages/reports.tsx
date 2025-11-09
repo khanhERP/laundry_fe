@@ -52,7 +52,7 @@ export default function ReportsPage({ onLogout }: ReportsPageProps) {
 
   // Fetch store settings to check business type
   const { data: storeSettings } = useQuery({
-    queryKey: ["/api/store-settings"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/store-settings"],
   });
 
   useEffect(() => {

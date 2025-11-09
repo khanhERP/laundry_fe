@@ -29,33 +29,33 @@ export default function SuppliersPage({ onLogout }: SuppliersPageProps) {
   const queryClient = useQueryClient();
 
   const { data: suppliers, isLoading } = useQuery({
-    queryKey: ['/api/suppliers', { status: selectedStatus, search: searchQuery }],
+    queryKey: ['https://laundry-be-234a.onrender.com/api/suppliers', { status: selectedStatus, search: searchQuery }],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (selectedStatus !== 'all') params.append('status', selectedStatus);
       if (searchQuery) params.append('search', searchQuery);
       
-      const response = await apiRequest('GET', `/api/suppliers?${params}`);
+      const response = await apiRequest('GET', `https://laundry-be-234a.onrender.com/api/suppliers?${params}`);
       return response.json();
     },
   });
 
   // Fetch purchase order statistics for suppliers
   const { data: supplierStats } = useQuery({
-    queryKey: ['/api/purchase-orders/supplier-stats'],
+    queryKey: ['https://laundry-be-234a.onrender.com/api/purchase-orders/supplier-stats'],
     queryFn: async () => {
-      const response = await apiRequest('GET', '/api/purchase-orders/supplier-stats');
+      const response = await apiRequest('GET', 'https://laundry-be-234a.onrender.com/api/purchase-orders/supplier-stats');
       return response.json();
     },
   });
 
   const deleteSupplierMutation = useMutation({
     mutationFn: async (id: number) => {
-      const response = await apiRequest('DELETE', `/api/suppliers/${id}`);
+      const response = await apiRequest('DELETE', `https://laundry-be-234a.onrender.com/api/suppliers/${id}`);
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/suppliers'] });
+      queryClient.invalidateQueries({ queryKey: ['https://laundry-be-234a.onrender.com/api/suppliers'] });
       toast({
         title: t('suppliers.deleteSuccess'),
         description: t('suppliers.deleteSuccessDesc'),

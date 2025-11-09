@@ -20,14 +20,14 @@ export function CategoryStatsModal({ isOpen, onClose }: CategoryStatsModalProps)
 
   // Fetch categories
   const { data: categoriesData } = useQuery<any[]>({
-    queryKey: ["/api/categories"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/categories"],
   });
 
   // Fetch products
   const { data: productsData } = useQuery<any[]>({
-    queryKey: ["/api/products", { includeInactive: true }],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/products", { includeInactive: true }],
     queryFn: async () => {
-      const response = await fetch("/api/products?includeInactive=true");
+      const response = await fetch("https://laundry-be-234a.onrender.com/api/products?includeInactive=true");
       if (!response.ok) throw new Error("Failed to fetch products");
       return response.json();
     },

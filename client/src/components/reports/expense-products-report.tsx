@@ -38,7 +38,7 @@ export function ExpenseProductsReport() {
     message: string;
     data: ExpenseProduct[];
   }>({
-    queryKey: ["/api/purchase-receipts/expense-products"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/purchase-receipts/expense-products"],
   });
 
   const expenseProducts = response?.data || [];

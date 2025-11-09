@@ -39,7 +39,7 @@ export function SpendingReport() {
     isLoading: isLoadingReceipts,
     refetch: refetchPurchaseReceipts,
   } = useQuery({
-    queryKey: ["/api/purchase-receipts", { startDate, endDate }],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/purchase-receipts", { startDate, endDate }],
     queryFn: async () => {
       const params = new URLSearchParams();
 
@@ -54,11 +54,11 @@ export function SpendingReport() {
       console.log("📊 Fetching purchase receipts with date filter:", {
         startDate,
         endDate,
-        url: `/api/purchase-receipts?${params.toString()}`,
+        url: `https://laundry-be-234a.onrender.com/api/purchase-receipts?${params.toString()}`,
       });
 
       const response = await fetch(
-        `/api/purchase-receipts?${params.toString()}`,
+        `https://laundry-be-234a.onrender.com/api/purchase-receipts?${params.toString()}`,
       );
       if (!response.ok) throw new Error("Failed to fetch purchase receipts");
       const result = await response.json();
@@ -75,23 +75,23 @@ export function SpendingReport() {
 
   // Fetch categories
   const { data: categories = [] } = useQuery({
-    queryKey: ["/api/categories"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/categories"],
   });
 
   // Fetch products to get category information
   const { data: products = [] } = useQuery({
-    queryKey: ["/api/products"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/products"],
   });
 
   // Fetch suppliers
   const { data: suppliers = [] } = useQuery({
-    queryKey: ["/api/suppliers"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/suppliers"],
   });
 
   // Fetch expense vouchers for debt calculation with date filter
   const { data: expenseVouchers = [], refetch: refetchExpenseVouchers } =
     useQuery({
-      queryKey: ["/api/expense-vouchers", { startDate, endDate }],
+      queryKey: ["https://laundry-be-234a.onrender.com/api/expense-vouchers", { startDate, endDate }],
       queryFn: async () => {
         const params = new URLSearchParams();
 
@@ -105,11 +105,11 @@ export function SpendingReport() {
         console.log("💰 Fetching expense vouchers with date filter:", {
           startDate,
           endDate,
-          url: `/api/expense-vouchers?${params.toString()}`,
+          url: `https://laundry-be-234a.onrender.com/api/expense-vouchers?${params.toString()}`,
         });
 
         const response = await fetch(
-          `/api/expense-vouchers?${params.toString()}`,
+          `https://laundry-be-234a.onrender.com/api/expense-vouchers?${params.toString()}`,
         );
         if (!response.ok) throw new Error("Failed to fetch expense vouchers");
         const result = await response.json();
@@ -125,10 +125,10 @@ export function SpendingReport() {
 
   // Fetch orders for revenue calculation
   const { data: orders = [], refetch: refetchOrders } = useQuery({
-    queryKey: ["/api/orders/date-range", startDate, endDate],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/orders/date-range", startDate, endDate],
     queryFn: async () => {
       const response = await fetch(
-        `/api/orders/date-range/${startDate}/${endDate}/all`,
+        `https://laundry-be-234a.onrender.com/api/orders/date-range/${startDate}/${endDate}/all`,
       );
       if (!response.ok) throw new Error("Failed to fetch orders");
       return response.json();

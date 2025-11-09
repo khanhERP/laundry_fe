@@ -47,10 +47,10 @@ export function TableReport() {
 
   // Fetch data using EXACT same pattern as other reports
   const { data: orders = [], isLoading: ordersLoading } = useQuery({
-    queryKey: ["/api/orders"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/orders"],
     queryFn: async () => {
       try {
-        const response = await fetch("/api/orders");
+        const response = await fetch("https://laundry-be-234a.onrender.com/api/orders");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -67,10 +67,10 @@ export function TableReport() {
   });
 
   const { data: invoices = [], isLoading: invoicesLoading } = useQuery({
-    queryKey: ["/api/invoices"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/invoices"],
     queryFn: async () => {
       try {
-        const response = await fetch("/api/invoices");
+        const response = await fetch("https://laundry-be-234a.onrender.com/api/invoices");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -87,10 +87,10 @@ export function TableReport() {
   });
 
   const { data: transactions = [], isLoading: transactionsLoading } = useQuery({
-    queryKey: ["/api/transactions"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/transactions"],
     queryFn: async () => {
       try {
-        const response = await fetch("/api/transactions");
+        const response = await fetch("https://laundry-be-234a.onrender.com/api/transactions");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -107,10 +107,10 @@ export function TableReport() {
   });
 
   const { data: tables = [], isLoading: tablesLoading } = useQuery({
-    queryKey: ["/api/tables"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/tables"],
     queryFn: async () => {
       try {
-        const response = await fetch("/api/tables");
+        const response = await fetch("https://laundry-be-234a.onrender.com/api/tables");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -128,10 +128,10 @@ export function TableReport() {
 
   // Fetch order items and transaction items for detailed analysis
   const { data: orderItems = [], isLoading: orderItemsLoading } = useQuery({
-    queryKey: ["/api/order-items"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/order-items"],
     queryFn: async () => {
       try {
-        const response = await fetch("/api/order-items");
+        const response = await fetch("https://laundry-be-234a.onrender.com/api/order-items");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -149,10 +149,10 @@ export function TableReport() {
 
   const { data: transactionItems = [], isLoading: transactionItemsLoading } =
     useQuery({
-      queryKey: ["/api/transaction-items"],
+      queryKey: ["https://laundry-be-234a.onrender.com/api/transaction-items"],
       queryFn: async () => {
         try {
-          const response = await fetch("/api/transaction-items");
+          const response = await fetch("https://laundry-be-234a.onrender.com/api/transaction-items");
           if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
           }

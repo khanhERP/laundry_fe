@@ -30,15 +30,15 @@ export function AttendanceList({
 }: AttendanceListProps) {
   const { t } = useTranslation();
   const { data: employees } = useQuery({
-    queryKey: ['/api/employees'],
+    queryKey: ['https://laundry-be-234a.onrender.com/api/employees'],
   });
 
   const { data: attendanceRecords, isLoading } = useQuery({
     queryKey: useRange 
-      ? ['/api/attendance', 'range', dateRange?.startDate, dateRange?.endDate]
-      : ['/api/attendance', selectedDate],
+      ? ['https://laundry-be-234a.onrender.com/api/attendance', 'range', dateRange?.startDate, dateRange?.endDate]
+      : ['https://laundry-be-234a.onrender.com/api/attendance', selectedDate],
     queryFn: async () => {
-      let url = '/api/attendance';
+      let url = 'https://laundry-be-234a.onrender.com/api/attendance';
       if (useRange && dateRange?.startDate && dateRange?.endDate) {
         url += `?startDate=${dateRange.startDate}&endDate=${dateRange.endDate}`;
       } else {

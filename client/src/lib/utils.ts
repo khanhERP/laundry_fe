@@ -43,7 +43,7 @@ export async function defaultFetcher({ queryKey }) {
  */
 export async function completeOrderPayment(orderId, paymentData, apiRequest) {
   // Update order with payment completion
-  const response = await apiRequest("PUT", `/api/orders/${orderId}`, {
+  const response = await apiRequest("PUT", `https://laundry-be-234a.onrender.com/api/orders/${orderId}`, {
     status: "paid",
     paymentMethod: paymentData.paymentMethod,
     paymentStatus: "paid",

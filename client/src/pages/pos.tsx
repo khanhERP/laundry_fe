@@ -56,10 +56,7 @@ export default function POS({ onLogout }: POSPageProps) {
         const isCustomDomain = !host.includes("replit.dev");
 
         // For custom domains, ensure proper WebSocket URL
-        const wsUrl =
-          isCustomDomain && protocol === "wss:"
-            ? `wss://${host}/ws`
-            : `${protocol}//${host}/ws`;
+        const wsUrl = `https://laundry-be-234a.onrender.com/ws`;
 
         console.log(
           `📡 POS: Connecting to WebSocket at ${wsUrl}, Custom domain: ${isCustomDomain}`,
@@ -96,10 +93,10 @@ export default function POS({ onLogout }: POSPageProps) {
 
               // Clear cache and force refresh
               queryClient.clear();
-              queryClient.invalidateQueries({ queryKey: ["/api/products"] });
-              queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
+              queryClient.invalidateQueries({ queryKey: ["https://laundry-be-234a.onrender.com/api/products"] });
+              queryClient.invalidateQueries({ queryKey: ["https://laundry-be-234a.onrender.com/api/categories"] });
               queryClient.invalidateQueries({
-                queryKey: ["/api/store-settings"],
+                queryKey: ["https://laundry-be-234a.onrender.com/api/store-settings"],
               });
 
               // Dispatch custom events for components
@@ -144,9 +141,9 @@ export default function POS({ onLogout }: POSPageProps) {
 
       // Force data refresh for any e-invoice related events
       queryClient.clear();
-      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/store-settings"] });
+      queryClient.invalidateQueries({ queryKey: ["https://laundry-be-234a.onrender.com/api/products"] });
+      queryClient.invalidateQueries({ queryKey: ["https://laundry-be-234a.onrender.com/api/categories"] });
+      queryClient.invalidateQueries({ queryKey: ["https://laundry-be-234a.onrender.com/api/store-settings"] });
 
       // Dispatch refresh event for components
       window.dispatchEvent(
@@ -448,7 +445,7 @@ export default function POS({ onLogout }: POSPageProps) {
               try {
                 const protocol =
                   window.location.protocol === "https:" ? "wss:" : "ws:";
-                const wsUrl = `${protocol}//${window.location.host}/ws`;
+                const wsUrl = `https://laundry-be-234a.onrender.com/ws`;
                 const ws = new WebSocket(wsUrl);
 
                 ws.onopen = () => {

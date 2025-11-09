@@ -15,11 +15,11 @@ export function AttendanceStats() {
   );
 
   const { data: employees } = useQuery({
-    queryKey: ['/api/employees'],
+    queryKey: ['https://laundry-be-234a.onrender.com/api/employees'],
   });
 
   const { data: attendanceRecords } = useQuery({
-    queryKey: ['/api/attendance'],
+    queryKey: ['https://laundry-be-234a.onrender.com/api/attendance'],
   });
 
   const getMonthlyStats = () => {

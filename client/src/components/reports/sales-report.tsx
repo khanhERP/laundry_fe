@@ -60,11 +60,11 @@ export function SalesReport() {
     error: ordersError,
     refetch: refetchOrders,
   } = useQuery({
-    queryKey: ["/api/orders/date-range", startDate, endDate, "all"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/orders/date-range", startDate, endDate, "all"],
     queryFn: async () => {
       try {
         const response = await fetch(
-          `/api/orders/date-range/${startDate}/${endDate}/all`,
+          `https://laundry-be-234a.onrender.com/api/orders/date-range/${startDate}/${endDate}/all`,
         );
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -86,11 +86,11 @@ export function SalesReport() {
     isLoading: orderItemsLoading,
     refetch: refetchOrderItems,
   } = useQuery({
-    queryKey: ["/api/order-items/date-range", startDate, endDate, "all"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/order-items/date-range", startDate, endDate, "all"],
     queryFn: async () => {
       try {
         const response = await fetch(
-          `/api/order-items/${startDate}/${endDate}`,
+          `https://laundry-be-234a.onrender.com/api/order-items/${startDate}/${endDate}`,
         );
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);

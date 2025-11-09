@@ -45,13 +45,13 @@ export function CategorySidebar({
   const { t } = useTranslation();
 
   const { data: categories = [] } = useQuery<Category[]>({
-    queryKey: ["/api/categories"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/categories"],
   });
 
   const { data: products = [] } = useQuery<Product[]>({
-    queryKey: ["/api/products"],
+    queryKey: ["https://laundry-be-234a.onrender.com/api/products"],
     queryFn: async () => {
-      const response = await fetch(`/api/products`);
+      const response = await fetch(`https://laundry-be-234a.onrender.com/api/products`);
       if (!response.ok) throw new Error("Failed to fetch products");
       const allProducts = await response.json();
 
@@ -113,7 +113,7 @@ export function CategorySidebar({
     const sampleSkus = ["BEV001", "BEV002", "SNK001", "ELC001"];
     const randomSku = sampleSkus[Math.floor(Math.random() * sampleSkus.length)];
 
-    fetch(`/api/products/barcode/${randomSku}`)
+    fetch(`https://laundry-be-234a.onrender.com/api/products/barcode/${randomSku}`)
       .then((res) => res.json())
       .then((product) => {
         if (product.id) {
